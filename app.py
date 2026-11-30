@@ -326,7 +326,7 @@ elif page == "Visualizer":
                     entries.append({"Name": chosen if chosen != "Custom SMILES" else "Custom molecule", "SMILES": smiles})
                 st.success("Added to the comparison set.")
         st.subheader("3D model")
-        style = st.selectbox("Display style", ["Ball and stick", "Stick", "Space filling", "Wireframe"], horizontal=True)
+        style = st.selectbox("Display style", ["Ball and stick", "Stick", "Space filling", "Wireframe"])
         if st.button("Generate 3D conformer"):
             try:
                 st.session_state["current_3d"] = render_3d(smiles, style)
