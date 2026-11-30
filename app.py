@@ -18,11 +18,23 @@ from sympy import Matrix
 st.set_page_config(page_title="Forma | Molecular Studio", page_icon="⚗️", layout="wide")
 st.markdown("""
 <style>
-    .stApp { background: #f4f5f2; color: #202522; }
-    [data-testid="stSidebar"] { background: #eef0eb; }
-    h1, h2, h3 { letter-spacing: -0.025em; }
-    div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #e6e9e3; border-radius: 14px; padding: 14px 16px; }
-    .stButton > button[kind="primary"] { background: #32785c; border-color: #32785c; }
+    :root { color-scheme: light; }
+    [data-testid="stAppViewContainer"] { background: #f4f5f2 !important; color: #202522 !important; }
+    [data-testid="stSidebar"] { background: #eef0eb !important; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] p { color: #465149 !important; }
+    h1, h2, h3 { letter-spacing: -0.025em; color: #202522 !important; }
+    [data-testid="stAppViewContainer"] p,
+    [data-testid="stAppViewContainer"] label,
+    [data-testid="stCaptionContainer"] { color: #465149 !important; }
+    div[data-testid="stMetric"] { background: #ffffff !important; border: 1px solid #e1e6df; border-radius: 14px; padding: 14px 16px; }
+    [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
+    [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #26352d !important; }
+    div[data-testid="stButton"] > button { background: #32785c !important; color: #ffffff !important; border: 1px solid #32785c !important; }
+    div[data-testid="stButton"] > button *, div[data-testid="stButton"] > button p { color: #ffffff !important; }
+    div[data-testid="stButton"] > button:hover { background: #285f48 !important; border-color: #285f48 !important; }
 </style>
 """, unsafe_allow_html=True)
 
