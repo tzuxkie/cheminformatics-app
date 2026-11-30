@@ -1,25 +1,33 @@
-# Forma Molecular Studio
+Forma Molecular Studio
 
-Forma is a Streamlit chemistry learning app for exploring molecular structures and introductory cheminformatics. It is implemented in Python and runs as a native Streamlit app; it does not use Flask or embed the original HTML page.
+An interactive chemistry learning app for exploring molecular structures and introductory cheminformatics.
+
+## Open the app
+
+[Launch Forma Molecular Studio](https://cheminformatics-app-fzfblwbxbbzw9k7emkug9j.streamlit.app/)
+
+## Get results from the app
+
+- **Visualizer:** choose an example or enter a SMILES string. The app displays the 2D structure, canonical SMILES, molecular formula, and descriptors. Select **Generate 3D conformer** to view an interactive 3D model.
+- **Properties:** choose or enter a molecule to see molecular weight, exact mass, LogP, TPSA, donor/acceptor counts, ring counts, and other descriptors. Select **Download property report (CSV)** to save the results.
+- **Compare:** enter molecules in `Name, SMILES` format, one per line. The app shows a comparison table and chart. Select **Download comparison (CSV)** to save the table.
+- **Periodic table:** select an element to see its atomic number, period, group, and atomic weight.
+- **Reaction balancer:** enter an equation such as `H2 + O2 -> H2O`, then select **Balance equation** to see the balanced reaction and atom-count check.
+- **Knowledge check:** answer the questions and select **Check my answers** to see your score. Answers stay in the current app session.
 
 ## Features
 
-- **Visualizer:** enter SMILES, see a 2D structure, inspect canonical SMILES and molecular formula, and generate an interactive 3D conformer.
-- **Properties:** calculate molecular weight, exact mass, LogP, TPSA, hydrogen-bond donors and acceptors, rotatable bonds, ring counts, and fraction Csp³. Download a CSV report.
-- **Compare:** compare several molecules side by side and export the comparison as CSV.
-- **Periodic table:** browse all 118 elements and view atomic number, period, group, and atomic weight.
-- **Reaction balancer:** balance supported neutral molecular equations with whole-number coefficients and check element totals.
-- **Learn and knowledge check:** review short cheminformatics notes and take a 12-question quiz.
-
-## Project files
-
-- `app.py` — Streamlit application
-- `requirements.txt` — Python dependencies
-- `Forma-Molecular-Studio.html` — original HTML reference; the Python app does not depend on this file
+- 18 example molecules and custom SMILES input
+- 2D structure diagrams and generated 3D conformers
+- Molecular property analysis and CSV downloads
+- Side-by-side molecule comparison
+- Reference table for all 118 elements
+- Neutral-molecule reaction balancing
+- Short cheminformatics lessons and a 12-question quiz
 
 ## Run locally
 
-Use Python 3.10 or newer. Open a terminal in this folder, then run:
+Use Python 3.10 or newer. Open a terminal in this folder and run:
 
 ```bash
 python -m venv .venv
@@ -48,12 +56,10 @@ Open the local address printed in the terminal. Stop the server with `Ctrl+C`.
 
 ## Deploy on Streamlit Community Cloud
 
-1. Put `app.py` and `requirements.txt` in the GitHub repository. Keep `Forma-Molecular-Studio.html` if you want to retain the original reference file.
-2. In Streamlit Community Cloud, select the repository, branch, and `app.py` as the entry point.
-3. Deploy. When updating an existing app, commit and push the new `app.py` and `requirements.txt` so Community Cloud rebuilds it.
+The GitHub repository should contain `app.py` and `requirements.txt`. Select `app.py` as the entry point when deploying. The original `Forma-Molecular-Studio.html` is included as a reference; the Python app does not depend on it.
 
 ## Notes
 
-- SMILES parsing, descriptors, 2D depictions, and 3D conformer generation use RDKit. 3D generation can take a few seconds for larger structures.
+- SMILES parsing, descriptors, 2D depictions, and 3D conformer generation use RDKit.
 - The reaction balancer supports neutral formulas, parentheses, and common reaction arrows. It does not handle ionic charges, redox half-reactions, hydrates, or every multi-solution equation.
-- Molecular descriptors are educational estimates. They are not medical or laboratory advice.
+- Molecular descriptors are educational estimates and are not medical or laboratory advice.
